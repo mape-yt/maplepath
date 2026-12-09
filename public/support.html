@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Support MaplePath</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/support-payments.css">
+    <meta name="description" content="Support MaplePath with an optional contribution toward hosting and ongoing improvements.">
+</head>
+<body class="public-page support-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="index.html" aria-label="MaplePath home">
+        <span class="brand__mark" aria-hidden="true">🍁</span>
+        <span>MaplePath</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link" href="about.html">Our story</a>
+        <a class="site-nav__link site-nav__link--support is-active" href="support.html" aria-current="page">Support</a>
+        <a class="site-nav__link site-nav__link--signin" href="auth.html?mode=login">Sign in</a>
+        <a class="button button--small" href="auth.html?mode=signup">Build my roadmap</a>
+      </nav>
+    </div>
+  </header>
+    <main class="shell support-content" id="main-content">
+        <header class="support-heading"><div><p class="support-eyebrow">Community</p><h1>Support MaplePath</h1></div></header>
+        <section class="support-intro" aria-labelledby="support-title">
+            <span class="support-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.5 6 4-2-1 5 4 1-7 6 .5 3h-6l.5-3-7-6 4-1-1-5 4 2Z"/><path d="M12 12v9"/></svg></span>
+            <div><h2 id="support-title">A little support. A shared journey.</h2><p>Help with hosting and ongoing improvements. Supporting MaplePath is completely optional.</p></div>
+        </section>
+        <p id="support-status" class="support-notice" role="status">Loading payment options…</p>
+        <button id="support-retry" class="support-button support-button--quiet" type="button" hidden>Retry</button>
+        <div id="support-options" class="support-grid" hidden>
+            <section class="support-card" aria-labelledby="interac-title">
+                <span class="support-kicker">Canadian bank transfer</span>
+                <h2 id="interac-title">Interac e-Transfer</h2>
+                <p>Send support from your banking app.</p>
+                <div id="interac-ready" hidden>
+                    <p id="interac-email" class="support-email"></p>
+                    <button id="copy-payment-email" class="support-button" type="button">Copy email</button>
+                    <p id="copy-status" class="support-hint" role="status"></p>
+                    <p class="support-hint">Check the email and registered recipient name in your banking app before sending. Bank fees may apply.</p>
+                </div>
+                <p id="interac-unavailable" class="support-unavailable">Not available yet</p>
+            </section>
+            <section class="support-card support-card--tinted" aria-labelledby="card-title">
+                <span class="support-kicker">Secure checkout</span>
+                <h2 id="card-title">Card payment</h2>
+                <p>Choose your amount at Stripe checkout.</p>
+                <div id="stripe-ready" hidden>
+                    <a id="stripe-checkout" class="support-button" target="_blank" rel="noopener noreferrer">Continue to Stripe <span class="support-sr-only">(opens a new tab)</span><span aria-hidden="true">↗</span></a>
+                    <p class="support-hint">Stripe handles payment details. Processing fees are deducted from your contribution.</p>
+                </div>
+                <p id="stripe-unavailable" class="support-unavailable">Not available yet</p>
+            </section>
+        </div>
+        <footer class="support-footer"><p>Optional support for MaplePath’s service.</p><a href="contact.html">Questions? Contact us</a></footer>
+        <noscript><p>Enable JavaScript to view payment options.</p></noscript>
+    </main>
+  <footer class="site-footer">
+    <div class="shell site-footer__top">
+      <a class="brand brand--footer" href="index.html"><span class="brand__mark" aria-hidden="true">🍁</span><span>MaplePath</span></a>
+      <p>A clearer way to navigate your Canadian immigration journey.</p>
+      <nav aria-label="Footer navigation"><a href="support.html">Support MaplePath</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy</a>
+        <a href="about.html">Our story</a>
+        <a href="aboutdev.html">Developer</a>
+        <a href="auth.html?mode=login">Sign in</a>
+      </nav>
+    </div>
+    <div class="shell site-footer__bottom">
+      <span>© 2026 MaplePath</span>
+      <span>General information only — not legal advice.</span>
+    </div>
+  </footer>
+<script src="js/support-payments.js"></script>
+</body>
+</html>

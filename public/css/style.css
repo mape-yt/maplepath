@@ -1661,3 +1661,7 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep public support discoverable without crowding the small-screen header. */
+@media(max-width:900px){.site-nav .site-nav__link--support{display:inline-flex;align-items:center;min-height:44px;}}
+@media(max-width:520px){.site-nav .site-nav__link--support{font-size:.75rem;margin-right:12px;}}

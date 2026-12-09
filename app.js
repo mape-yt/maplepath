@@ -36,6 +36,7 @@ function createApp() {
     for (const [name,file] of Object.entries({profile:'profile',tasks:'task',journey:'journey',timeline:'timeline',analytics:'analytics',applications:'application'})) {
         app.use(`/api/${name}`,requireAuth,require(`./routes/${file}Routes`));
     }
+    app.get('/api/support/options',(req,res)=>res.json(require('./services/supportPayments').supportPaymentOptions()));
     app.get('/api/support',(req,res)=>{
         const configured=process.env.SUPPORT_EMAIL || '';
         const email=/^[-a-z0-9._+]+@[-a-z0-9.]+\.[a-z]{2,}$/i.test(configured) ? configured : 'sylim.cs@gmail.com';
@@ -49,7 +50,7 @@ function createApp() {
     app.get('/api',(req,res)=>res.json({message:'MaplePath API is running!'}));
     app.use('/api',(req,res)=>res.status(404).json({message:'API route not found.'}));
     app.use(express.static(path.join(__dirname,'public'),{dotfiles:'deny',setHeaders:(res,file)=>{
-        if (['account.html','recover.html','auth.html','dashboard.html','profile.html','journey.html','onboarding.html'].includes(path.basename(file))) res.setHeader('Cache-Control','no-store');
+        if (['account.html','recover.html','auth.html','dashboard.html','profile.html','journey.html','onboarding.html','support.html'].includes(path.basename(file))) res.setHeader('Cache-Control','no-store');
     }}));
     app.use((error,req,res,next)=>{
         if (res.headersSent) return next(error);
