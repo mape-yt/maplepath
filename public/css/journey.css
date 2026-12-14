@@ -1229,3 +1229,11 @@ body{
         min-height:44px;
     }
 }
+
+.roadmap-metadata .intake-note {flex-basis:100%;line-height:1.55;overflow-wrap:anywhere;}
+.roadmap-metadata .roadmap-metadata-link {display:grid;gap:8px;min-width:0;flex:0 1 280px;}
+.roadmap-metadata .roadmap-metadata-link a {white-space:normal;overflow-wrap:anywhere;}
+@media(max-width:900px) {
+    .roadmap-metadata {flex-direction:column;align-items:flex-start;}
+    .roadmap-metadata .roadmap-metadata-link {flex:auto;width:100%;}
+}

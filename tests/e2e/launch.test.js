@@ -15,6 +15,8 @@ const Session=require('../../models/Session');
 
 test('launch browser checks: responsive pages, onboarding, Journey, recovery and deletion', {timeout:240000},async t=>{
     process.env.COMMUNITY_DATA_MODE='testing';
+    process.env.SUPPORT_EMAIL='private-reply@example.com';
+    delete process.env.PUBLIC_SUPPORT_EMAIL;
     const replica=await MongoMemoryReplSet.create({binary:{version:'8.0.17'},replSet:{count:1,storageEngine:'wiredTiger'}});
     let browser,server;
     const messages=[];
@@ -37,10 +39,16 @@ test('launch browser checks: responsive pages, onboarding, Journey, recovery and
             const errors=[];page.on('pageerror',e=>errors.push(e.message));
             for(const width of [320,390,768,1280]){
                 await page.setViewportSize({width,height:900});
-                for(const file of ['index.html','about.html','aboutdev.html','auth.html','contact.html','privacy.html','recover.html']){
+                for(const file of ['index.html','about.html','aboutdev.html','auth.html','contact.html','privacy.html','community-method.html','recover.html']){
                     const response=await page.goto(base+'/'+file);assert.equal(response.status(),200);
                     await layout(page,file+' '+width);
                 }
+            }
+            assert.equal((await (await page.request.get(base+'/api/support')).json()).email,'maplepathsupport@gmail.com');
+            for(const file of ['contact.html','privacy.html']){
+                await page.goto(base+'/'+file);
+                await page.waitForLoadState('networkidle');
+                assert.equal(await page.locator('[data-support-email]').first().getAttribute('href'),'mailto:maplepathsupport@gmail.com');
             }
             assert.deepEqual(errors,[]);await context.close();
         });
@@ -57,6 +65,7 @@ test('launch browser checks: responsive pages, onboarding, Journey, recovery and
             const context=await browser.newContext({viewport:{width:390,height:844}});
             const page=await context.newPage(),errors=[];
             page.on('pageerror',e=>errors.push(e.message));
+            process.env.COMMUNITY_DATA_MODE=scenario.name==="planning" ? "community" : "testing";
             const username='launch-'+scenario.name,password='Launch88';
             await page.goto(base+'/auth.html?mode=signup');
             await page.locator('#signup-username').fill(username);await page.locator('#signup-password').fill(password);
@@ -72,6 +81,7 @@ test('launch browser checks: responsive pages, onboarding, Journey, recovery and
                 await page.locator('#stream').waitFor({state:'visible'});
                 await page.locator('#stream').selectOption(scenario.stream || {index:1});
             }
+            if(scenario.pathway)assert.match(await page.locator('#intake-note').innerText(),/Reviewed \d{4}-/);
             await page.locator('#location').selectOption('Inside Canada');
             for(const id of ['current-status','settlement-province','application-status','current-stage']){
                 const select=page.locator('#'+id);
@@ -86,9 +96,46 @@ test('launch browser checks: responsive pages, onboarding, Journey, recovery and
                 for(const file of ['dashboard.html','profile.html','journey.html','account.html']){
                     await page.goto(base+'/'+file);await page.locator('#sidebar-container nav').waitFor();
                     await page.waitForLoadState('networkidle');
+                    if(file==='journey.html' && scenario.pathway && width===320) {
+                        await page.locator('.intake-note').first().waitFor({state:'visible',timeout:5000});
+                    }
                     await layout(page,scenario.name+' '+file+' '+width);
                     if(width===320 || width===1280)await page.screenshot({path:path.join(output,scenario.name+'-'+file.replace('.html','')+'-'+width+'.png'),fullPage:true});
                 }
+            }
+            const preference=enabled=>page.request.post(base+'/api/account/community',{data:{enabled},headers:{'X-Requested-With':'MaplePath'}});
+            if(scenario.name==='planning'){
+                assert.equal(user.communityEligible,true);
+                assert.equal(user.communitySharing,false);
+                await page.goto(base+'/account.html#community-sharing');
+                const checkbox=page.locator('#share-timelines');
+                await checkbox.waitFor({state:'visible'});
+                assert.equal(await checkbox.isChecked(),false);
+                assert.equal((await preference('true')).status(),400);
+                const seeded=await User.create(Array.from({length:6},(_,i)=>({
+                    username:'peer'+i,passwordHash:'fixture',communitySharing:true,communityEligible:i!==5
+                })));
+                const row={pathway:'Express Entry',profileKey:'EE-CEC',stepOrder:1,stepTitle:'Check Eligibility',dataSource:'self-reported',
+                    status:'completed',startedAt:new Date(Date.now()-8*86400000),completedAt:new Date(Date.now()-86400000),durationDays:7};
+                await TimelineRecord.insertMany([user,...seeded].map(owner=>({...row,ownerId:owner._id,username:owner.username})));
+                const summary=async()=> (await page.request.get(base+'/api/analytics/EE-CEC/1')).json();
+                assert.equal((await summary()).totalUsers,5);
+                await checkbox.check();await page.locator('#sharing-form button').click();
+                await page.waitForFunction(()=>document.querySelector('#sharing-status').textContent.includes('enabled'));
+                assert.equal((await User.findById(user._id)).communitySharing,true);
+                assert.equal((await summary()).totalUsers,5);
+                await User.updateOne({_id:seeded[0]._id},{$set:{communitySharing:false}});
+                assert.equal((await summary()).status,'insufficient-data');
+                process.env.COMMUNITY_DATA_MODE='testing';
+                assert.equal((await preference(false)).status(),200);
+                assert.equal((await preference(true)).status(),409);
+                assert.equal((await User.findById(user._id)).communitySharing,false);
+                await TimelineRecord.deleteMany({profileKey:'EE-CEC'});
+                await User.deleteMany({_id:{$in:seeded.map(owner=>owner._id)}});
+            }else{
+                process.env.COMMUNITY_DATA_MODE='community';
+                assert.equal((await preference(true)).status(),409,'Testing accounts stay excluded');
+                process.env.COMMUNITY_DATA_MODE='testing';
             }
             if(scenario.name==='express-entry'){
                 await page.setViewportSize({width:390,height:844});await page.goto(base+'/dashboard.html');

@@ -69,7 +69,7 @@ router.post("/start", async (req,res) => {
             stepTitle:step.title, startedAt, completedAt, status,
             durationDays:status === "completed" ? durationDays(startedAt,completedAt) : null,
             applicationId:application?._id,
-            dataSource: application?.dataSource || (communityDataMode() === "community" ? "self-reported" : "test"),
+            dataSource: communityDataMode() === "community" && (!application || application.dataSource === "self-reported") ? "self-reported" : "test",
             context: application && isPermit(definition) ? undefined : { location: LOCATIONS.includes(user.immigrationProfile.location)
                 ? user.immigrationProfile.location : "Unknown" }
         });

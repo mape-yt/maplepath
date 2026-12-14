@@ -6,7 +6,7 @@
     const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
     function render(summary, record) {
         if (!summary || summary.status === "unavailable") return '<div class="community-stat">Community data unavailable. Try refreshing later.</div>';
-        if (summary.status === "testing") return '<div class="community-stat"><span class="community-label">Community timelines</span><strong>Collecting real data soon</strong><span>Test timelines are excluded from averages and estimates.</span><a href="community-method.html">How it works</a></div>';
+        if (summary.status === "testing") return '<div class="community-stat"><span class="community-label">Community timelines</span><strong>Comparisons paused during testing</strong><span>Test timelines are excluded from averages and estimates.</span><a href="community-method.html">How it works</a></div>';
         const q = summary.quality || {};
         const available = summary.status === "available" && Number.isFinite(summary.medianDays);
         let html = `<div class="community-stat"><span class="community-label">Community timelines</span>`;

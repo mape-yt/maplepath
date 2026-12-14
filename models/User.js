@@ -26,6 +26,9 @@ const userSchema = new mongoose.Schema({
     },
 
     dataRevision: { type: Number, default: 0 },
+    // Only new community-mode accounts may opt in. Legacy and QA accounts stay private.
+    communityEligible: { type: Boolean, default: false, immutable: true },
+    communitySharing: { type: Boolean, default: false },
     sessionVersion: { type: Number, default: 0 },
     // Only verified addresses occupy the unique index. Legacy users need no email.
     email: { type: String },

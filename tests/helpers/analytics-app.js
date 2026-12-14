@@ -34,6 +34,17 @@ function createAnalyticsApp(seed = [], { browserPreview = false } = {}) {
         if(!applications.some(row=>String(row._id)===String(this._id)))applications.push(this);
         return this;
     };
+    const fixtureOwners = new Map([[user.username,user._id]]);
+    function fixtureRecord(row) {
+        const copy=row.toObject();
+        if(!fixtureOwners.has(row.username))fixtureOwners.set(row.username,new (require("mongoose").Types.ObjectId)());
+        if(copy.ownerId===undefined)copy.ownerId=fixtureOwners.get(row.username);
+        return copy;
+    }
+    User.find = query => ({select(){return this;},async lean(){
+        return Array.from(fixtureOwners,([username,_id])=>({username,_id,communityEligible:true,communitySharing:true}))
+            .filter(owner=>match(owner,query));
+    }});
     TimelineRecord.find = query => {
         let cap = Infinity;
         const fetch = async () => {
@@ -41,7 +52,7 @@ function createAnalyticsApp(seed = [], { browserPreview = false } = {}) {
             return records.filter(row => match(row,query)).slice(0,cap);
         };
         return { select(){return this;}, limit(n){cap=n;return this;},
-            async lean(){return (await fetch()).map(row=>row.toObject());},
+            async lean(){return (await fetch()).map(fixtureRecord);},
             then(resolve,reject){return fetch().then(resolve,reject);} };
     };
     TimelineRecord.findOne = async query => records.find(row=>match(row,query)) || null;

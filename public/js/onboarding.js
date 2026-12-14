@@ -141,6 +141,10 @@ function configureDetails() {
     if (isPnp) settlementProvinceInput.value = state.province;
 
     updateLocationQuestions();
+    const review = !isPlanning && state.options.intakeByStream?.[state.stream];
+    const intakeNote = document.getElementById("intake-note");
+    intakeNote.hidden = !review;
+    intakeNote.textContent = review ? review.note + " (Reviewed " + review.checkedOn + ")" : "";
     showStep("details", "Final details", totalSteps(), totalSteps());
     locationInput.focus();
 }

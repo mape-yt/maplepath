@@ -38,9 +38,10 @@ function createApp() {
     }
     app.get('/api/support/options',(req,res)=>res.json(require('./services/supportPayments').supportPaymentOptions()));
     app.get('/api/support',(req,res)=>{
-        const configured=process.env.SUPPORT_EMAIL || '';
-        const email=/^[-a-z0-9._+]+@[-a-z0-9.]+\.[a-z]{2,}$/i.test(configured) ? configured : 'sylim.cs@gmail.com';
-        res.json({email});
+        // Keep private recovery sender and reply-to settings out of public contact links.
+        const configured=process.env.PUBLIC_SUPPORT_EMAIL || '';
+        const email=/^[-a-z0-9._+]+@[-a-z0-9.]+\.[a-z]{2,}$/i.test(configured) ? configured : 'maplepathsupport@gmail.com';
+        res.set('Cache-Control','no-store').json({email});
     });
     app.use('/api/options',require('./routes/optionsRoutes'));
     app.get('/api/health',(req,res)=>{

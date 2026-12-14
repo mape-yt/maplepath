@@ -2,6 +2,7 @@ const express = require('express');
 const crypto = require('node:crypto');
 const {rateLimit} = require('express-rate-limit');
 const User = require('../models/User');
+const {communityDataMode} = require('../services/communityAnalytics');
 const Session = require('../models/Session');
 const {requireAuth, endSession} = require('../middleware/auth');
 const {passwordError, matches, hashPassword} = require('../services/passwords');
@@ -18,7 +19,7 @@ const versionFilter = user => user.sessionVersion ? {sessionVersion:user.session
 const responseMessage = 'If that address is verified on an account, a reset link will be sent. Check your inbox and spam folder.';
 const limited = (limit, windowMs) => rateLimit({windowMs,limit,standardHeaders:'draft-8',legacyHeaders:false,message:{message:'Too many attempts. Please try again later.'}});
 
-router.get('/availability', (req,res) => res.json({emailRecoveryAvailable:email.ready()}));
+router.get('/availability', (req,res) => res.json({emailRecoveryAvailable:email.ready(),communityAvailable:communityDataMode()==='community'}));
 
 router.post('/forgot-password', limited(5,15*60*1000), (req,res) => {
     if (!email.ready()) return res.status(503).json({message:'Email recovery is not available yet. Please try again later.'});
@@ -88,9 +89,27 @@ router.use(rateLimit({windowMs:15*60*1000,limit:20,keyGenerator:req=>String(req.
 router.get('/', async (req,res) => {
     const user = await User.findById(req.auth.userId);
     if (!user) return res.sendStatus(401);
-    res.json({username:user.username,email:user.email || '',
+    res.json({communityAvailable:communityDataMode()==='community',
+        communityEligible:user.communityEligible===true,communitySharing:user.communitySharing===true,
+        username:user.username,email:user.email || '',
         pendingEmail:user.emailVerification?.expiresAt > new Date() ? user.emailVerification.email : '',
         emailRecoveryAvailable:email.ready()});
+});
+
+router.post('/community', async (req,res) => {
+    const enabled = req.body?.enabled;
+    if (typeof enabled !== 'boolean' || Object.keys(req.body).length !== 1) {
+        return res.status(400).json({message:'Choose whether to contribute timelines.'});
+    }
+    if (enabled && communityDataMode() !== 'community') {
+        return res.status(409).json({message:'Contributions are paused. Your timelines stay private.'});
+    }
+    // Withdrawal is always possible, even while collection is paused.
+    const filter = {_id:req.auth.userId};
+    if (enabled) filter.communityEligible = true;
+    const result = await User.updateOne(filter, {$set:{communitySharing:enabled}});
+    if (!result.matchedCount) return res.status(409).json({message:'This account cannot contribute timelines.'});
+    res.json({communitySharing:enabled, message:enabled ? 'Sharing enabled for eligible timelines.' : 'Sharing off. Future comparisons will exclude your timelines.'});
 });
 
 router.post('/email', async (req,res) => {

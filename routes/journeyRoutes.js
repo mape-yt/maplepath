@@ -2,6 +2,7 @@ const {saveOwned} = require('../services/accountData');
 const express = require("express");
 const User = require("../models/User");
 const { requireOwnUsername } = require("../middleware/auth");
+const { intakeReview } = require("../services/intakeReviews");
 const { findRoadmap, roadmapForProfile, loadRoadmap } = require("../data/roadmaps/registry");
 const { progressFor, migrateLegacyProgress, saveProgress } = require("../services/journeyProgress");
 const { selectedApplication, applicationMatches, publicApplication } = require("../services/applications");
@@ -80,7 +81,7 @@ router.get("/:pathway/:stream", (req, res) => {
     try{
         const definition = findRoadmap(req.params.pathway, req.params.stream);
         if(!definition) return res.status(404).json({ message:"Journey roadmap not found." });
-        res.json(loadRoadmap(definition));
+        res.set("Cache-Control","no-store").json({...loadRoadmap(definition), intakeReview:intakeReview(definition.profileKey)});
     } catch(error){
         console.error(error);
         res.status(500).json({ message:"Server error." });

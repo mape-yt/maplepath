@@ -18,3 +18,9 @@
 @media(max-width:420px){.account-card{padding:20px 16px;}.account-card button{width:100%;}}
 
 .account-card--danger{border-color:#dcbab5}.account-card--danger button{background:#922f27}.account-card summary{cursor:pointer;min-height:44px;padding:12px 0;color:#8b3029;font-weight:600}.account-card a{color:#205b40}.account-card summary:focus-visible{outline:3px solid #6d9e83;outline-offset:3px}
+
+#community-sharing {grid-column:1/-1;scroll-margin-top:6rem;}
+#community-sharing .sharing-choice {display:flex;align-items:center;gap:12px;line-height:1.45;cursor:pointer;}
+#share-timelines {width:20px;height:20px;min-height:20px;flex:none;accent-color:#246547;}
+#sharing-status {color:#246547;}
+#sharing-status[data-error] {color:#972929;}

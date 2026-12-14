@@ -23,6 +23,33 @@
     try {
         const data=await request('');
         $('account-content').hidden=false;
+        const allowed=data.communityEligible && data.communityAvailable;
+        const choice=$('share-timelines');
+        choice.checked=data.communitySharing===true;
+        $('sharing-form').hidden=!allowed && !choice.checked;
+        $('sharing-note').textContent=allowed
+            ? 'Optional. Include past and future eligible steps, durations, location group and permit type in comparisons. Other users see group results only. Turn this off at any time to exclude your data from new calculations.'
+            : (data.communityAvailable ? 'This test account is excluded from community results.' : 'Community contributions are paused. Test records stay excluded.');
+        $('sharing-form').addEventListener('submit',async event=>{
+            event.preventDefault();
+            const button=event.target.querySelector('button'),status=$('sharing-status');
+            if(button.disabled)return;
+            button.disabled=choice.disabled=true;
+            const enabled=choice.checked;
+            status.textContent='Saving…';
+            status.removeAttribute('data-error');
+            try {
+                const saved=await request('/community',{enabled});
+                choice.checked=data.communitySharing=saved.communitySharing;
+                status.textContent=saved.message;
+                event.target.hidden=!allowed && !choice.checked;
+            }catch(error){
+                choice.checked=data.communitySharing;
+                status.setAttribute('data-error','');
+                status.textContent=error.message+' Refresh to check your saved preference.';
+            }finally{button.disabled=choice.disabled=false;}
+        });
+        if(location.hash==='#community-sharing')$('community-sharing').focus();
         $('email-status').textContent=data.email?`Verified: ${data.email}`:'No verified recovery email yet.';
         if(data.pendingEmail)$('email-status').textContent+=` Verification pending: ${data.pendingEmail}`;
         if(!data.emailRecoveryAvailable){$('email-form').hidden=true;$('email-status').textContent+=' Email setup will be available when MaplePath’s email service is connected.';}

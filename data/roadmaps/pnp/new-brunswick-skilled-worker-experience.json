@@ -18,7 +18,7 @@
             "order": 1,
             "type": "applicant",
             "title": "Check New Brunswick Experience eligibility",
-            "description": "Confirm you have lived in New Brunswick for the past six months and have worked full-time, non-seasonally for the same supporting employer for at least six months. Effective May 4, 2026 and until further notice, new invitations are limited to health care, education and construction.",
+            "description": "Confirm you have lived in New Brunswick for the past six months and have worked full-time, non-seasonally for the same supporting employer for at least six months. Check the current sector and occupation exclusions for the Skilled Worker stream before submitting.",
             "requiredDocuments": [
                 {
                     "id": "eligibility-evidence",
@@ -131,7 +131,7 @@
                 },
                 {
                     "id": "confirm-sector",
-                    "text": "Confirm the job is in health care, education or construction while the temporary invitation limit remains in effect."
+                    "text": "Check your employer’s sector and your NOC against New Brunswick’s current restrictions."
                 },
                 {
                     "id": "match-noc",
@@ -422,7 +422,7 @@
             "order": 6,
             "type": "waiting",
             "title": "Keep the EOI current and wait for an invitation",
-            "description": "New Brunswick selects candidates according to labour needs, allocation and current priorities rather than first come, first served. New invitations under this pathway are currently limited to health care, education and construction, so selection outside those sectors is unavailable until the province changes the notice.",
+            "description": "New Brunswick selects candidates according to labour needs, allocation and current priorities rather than first come, first served. Check which pathways and occupational categories were selected in recent rounds. Prior selections do not guarantee an invitation.",
             "requiredDocuments": [],
             "preparationChecklist": [
                 {

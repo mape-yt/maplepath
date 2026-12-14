@@ -1,4 +1,5 @@
 const { passwordError, matches, hashPassword } = require('../services/passwords');
+const { communityDataMode } = require("../services/communityAnalytics");
 const User = require("../models/User");
 const { createSession, endSession } = require("../middleware/auth");
 
@@ -44,6 +45,7 @@ exports.signup = async (req, res) => {
         const passwordHash = await hashPassword(password);
 
         await User.create({
+            communityEligible: communityDataMode() === "community",
             username,
             passwordHash
         });

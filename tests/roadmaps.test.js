@@ -133,7 +133,7 @@ test("new provincial guidance has official sources and valid content identifiers
     const sinpOffer = loadRoadmap(findRoadmap("Provincial Nominee Program", "SINP International Skilled Worker: Employment Offer"));
     assert.equal(sinpExpress.programStatus, "limited");
     assert.equal(sinpDemand.programStatus, "limited");
-    assert.equal(sinpOffer.programStatus, "active");
+    assert.equal(sinpOffer.programStatus, "limited");
     assert.match(sinpExpress.steps[4].description, /no scheduled EOI draws/);
     assert.match(sinpDemand.steps[4].description, /no scheduled EOI draws/);
     assert.match(sinpOffer.steps[3].description, /within 10 days/);
@@ -144,11 +144,11 @@ test("new provincial guidance has official sources and valid content identifiers
     const nbEmployment = loadRoadmap(findRoadmap("Provincial Nominee Program", "NBPNP Express Entry: Employment in New Brunswick"));
     const nbInterest = loadRoadmap(findRoadmap("Provincial Nominee Program", "NBPNP Express Entry: New Brunswick Interest"));
     assert.equal(nbExperience.programStatus, "limited");
-    assert.equal(nbGraduate.programStatus, "active");
+    assert.equal(nbGraduate.programStatus, "limited");
     assert.equal(nbPriority.programStatus, "limited");
-    assert.equal(nbEmployment.programStatus, "active");
+    assert.equal(nbEmployment.programStatus, "limited");
     assert.equal(nbInterest.programStatus, "limited");
-    assert.match(nbExperience.steps[0].description, /health care, education and construction/);
+    assert.match(nbExperience.steps[0].description, /sector and occupation exclusions/);
     assert.match(nbPriority.steps[0].description, /Government of New Brunswick-led recruitment mission/);
     assert.match(nbEmployment.steps[0].description, /past 12 months/);
     assert.match(nbInterest.steps[0].description, /letter of interest/);
@@ -247,12 +247,12 @@ test("Yukon and Northwest Territories roadmaps preserve program and federal rout
     }
 
     const yukonWorker = loadRoadmap(findRoadmap("Provincial Nominee Program", "Yukon Nominee Program Skilled Worker"));
-    assert.match(yukonWorker.steps[4].description, /2026 EOI intakes are closed/);
+    assert.match(yukonWorker.steps[4].description, /December 7–18, 2026 and May 31–June 11, 2027/);
     const yukonBusiness = loadRoadmap(findRoadmap("Provincial Nominee Program", "Yukon Business Nominee Program"));
     assert.match(yukonBusiness.steps[1].description, /\$300,000/);
     const nwtEntry = loadRoadmap(findRoadmap("Provincial Nominee Program", "NTNP Employer-Driven: Entry Level\/Semi-Skilled"));
     assert.match(nwtEntry.steps[0].description, /12 months/);
-    assert.match(nwtEntry.steps[6].description, /next.*early 2027/);
+    assert.match(nwtEntry.steps[6].description, /November 18, 2026/);
     const nwtFrancophone = loadRoadmap(findRoadmap("Provincial Nominee Program", "NTNP Francophone Stream"));
     assert.match(nwtFrancophone.steps[1].description, /CLB\/NCLC 5 in French and CLB 4 in English/);
     const nwtBusiness = loadRoadmap(findRoadmap("Provincial Nominee Program", "NTNP Business Stream"));
@@ -329,4 +329,27 @@ test("legacy Express Entry progress migrates once and PNP streams stay separate"
     assert.deepEqual([...progressFor(user, "EE-CEC").completedSteps], [1,2]);
     assert.deepEqual([...progressFor(user, "PNP-AAIP-AOS").completedSteps], [1]);
     assert.deepEqual([...progressFor(user, "PNP-MPNP-SWM").completedSteps], []);
+});
+
+test("intake reviews cover every guide once and respect Yukon local deadlines",()=>{
+    const {intakeReview}=require('../services/intakeReviews');
+    const groups=require('../data/roadmaps/intake-reviews.json');
+    assert.deepEqual(groups.flatMap(g=>g.keys).sort(), roadmaps.map(r=>r.profileKey).sort());
+    const hosts=new Set(roadmaps.map(r=>new URL(loadRoadmap(r).officialProgramPage.url).hostname));
+    for(const {profileKey} of roadmaps){
+        const review=intakeReview(profileKey);
+        assert.match(review.checkedOn,/^\d{4}-\d{2}-\d{2}$/);
+        assert.ok(review.note.length>20);
+        if(review.url){
+            assert.equal(new URL(review.url).protocol,'https:');
+            assert.ok(hosts.has(new URL(review.url).hostname));
+        }
+    }
+    for(const key of ['PNP-YT-SW','PNP-YT-CIW','PNP-YT-EE']){
+        const note=iso=>intakeReview(key,Date.parse(iso)).note;
+        assert.match(note('2026-12-18T23:29:59Z'),/closing/);
+        assert.match(note('2026-12-18T23:30:00Z'),/Next scheduled.*May 31/);
+        assert.match(note('2027-05-31T16:00:00Z'),/closing/);
+        assert.match(note('2027-06-11T23:30:00Z'),/passed/);
+    }
 });

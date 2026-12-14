@@ -32,8 +32,8 @@ async function calculate(req, res, batch = false) {
         const query = { profileKey: definition.profileKey };
         if (!batch) query.stepOrder = order;
         // Read current records: edits cannot leave an old average behind. Legacy cache is unused.
-        const records = dataMode === "community" ? await TimelineRecord.find(query)
-            .select("username pathway profileKey stepOrder startedAt completedAt status durationDays context dataSource applicationId updatedAt createdAt")
+        let records = dataMode === "community" ? await TimelineRecord.find(query)
+            .select("ownerId username pathway profileKey stepOrder startedAt completedAt status durationDays context dataSource applicationId updatedAt createdAt")
             .limit(POLICY.maximumRecords + 1).lean() : [];
         if (records.length > POLICY.maximumRecords) {
             return res.status(503).json({ message: "Community data is temporarily unavailable. Please try again later." });
@@ -41,6 +41,16 @@ async function calculate(req, res, batch = false) {
         const user = await User.findById(req.auth.userId);
         const active = user ? await selectedApplication(user,definition) : null;
         if (dataMode === "community" && records.length) {
+            // Read consent on every calculation, before even counting invalid samples.
+            // A viewer may compare their own wait privately without contributing it.
+            const owners = await User.find({
+                _id: {$in: [...new Set(records.filter(r=>r.ownerId).map(r=>String(r.ownerId)))]},
+                communityEligible: true, communitySharing: true
+            }).select("_id username").lean();
+            const contributors = new Map(owners.map(owner=>[String(owner._id), owner.username]));
+            records = records.filter(row => row.ownerId && (row.username === req.auth.username
+                ? String(row.ownerId) === String(req.auth.userId)
+                : contributors.has(String(row.ownerId)) && contributors.get(String(row.ownerId)) === row.username));
             const ids = [...new Set(records.filter(row=>row.applicationId).map(row=>String(row.applicationId)))];
             const legacyOwners = [...new Set(records.filter(row=>!row.applicationId).map(row=>row.username))];
             const applications = await Application.find({profileKey:definition.profileKey,

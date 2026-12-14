@@ -46,6 +46,16 @@
                     <p class="account-message" role="status"></p>
                 </form>
             </section>
+            <section class="account-card" id="community-sharing" tabindex="-1">
+                <h2>Community timelines</h2>
+                <p class="account-note" id="sharing-note">Sharing is off by default.</p>
+                <form id="sharing-form" hidden>
+                    <label class="sharing-choice"><input type="checkbox" id="share-timelines" aria-describedby="sharing-note">Include my timelines in group statistics</label>
+                    <button type="submit">Save preference</button>
+                </form>
+                <p class="account-note"><a href="community-method.html">What counts</a> · <a href="privacy.html">Privacy</a></p>
+                <p class="account-message" id="sharing-status" role="status"></p>
+            </section>
             <section class="account-card account-card--green">
                 <h2>Signed-in devices</h2>
                 <p class="account-note">End all sessions, including this one.</p>

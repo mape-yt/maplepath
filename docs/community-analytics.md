@@ -18,8 +18,7 @@ without querying the timeline database for aggregates. The Journey UI explains w
 
 When genuine community collection is deliberately enabled later, set
 `COMMUNITY_DATA_MODE=community` on the server and restart it. This has NOT been enabled
-as part of this update, and `.env` has not been edited. New timeline records then receive
-server-assigned `dataSource: self-reported`; otherwise they receive `dataSource: test`.
+as part of this update, and `.env` has not been edited. New independent timelines and those on self-reported applications then receive the server label `dataSource: self-reported`. Timelines started during testing or under test or unlabelled applications receive `dataSource: test`. Only opted-in eligible owners contribute.
 Clients cannot assign this field through start, complete or edit requests. The schema
 also makes it immutable. Test records and unlabelled legacy records are excluded by
 the calculation engine even in community mode. Editing or completing an old record
@@ -165,3 +164,14 @@ Updated: `routes/analyticsRoutes.js`, `routes/timelineRoutes.js`,
 `models/TimelineRecord.js`, `public/js/journey.js`, `public/journey.html`,
 `public/dashboard.html`, `public/js/dashboard.js`, `public/index.html`,
 `tests/public-pages.test.js`, `tests/responsive-layout.test.js`.
+
+## Beta contribution controls
+
+The public availability endpoint reports communityAvailable. Only the exact server value
+COMMUNITY_DATA_MODE=community enables new eligible registrations. Deploy the consent controls
+before enabling this setting. Existing users and signups during testing stay excluded, with no
+backfill. Use a fresh account for a genuine contribution. Keep synthetic testing on isolated databases.
+A user must explicitly opt in on Account. On each read, statistics require the current owner's
+ID, matching username, eligibility and sharing preference. The source and application filters
+still apply. A viewer's own record may inform their private comparison but never the group sample.
+Returning to testing pauses calculations and still permits withdrawal.

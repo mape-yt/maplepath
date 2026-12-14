@@ -4,7 +4,7 @@
 
 An encrypted backup of the configured Atlas database was created and restored into a disposable local MongoDB 8 replica set. All 11 documents across 3 included collections matched their SHA-256 content inventories, and index definitions matched. The local restore was removed. Production data was not changed.
 
-This is a **manual local backup**, not an Atlas snapshot service or an automatic daily schedule. It is useful for recovering from a database mistake while this Windows profile is still available. An off-device copy with an independently saved recovery key is still needed to protect against losing this PC. The owner chose to keep backups local for now on November 10, 2026. No off-device storage was configured or purchased.
+This encrypted local backup runs on the device schedule below and can also be started manually. It is useful for recovering from a database mistake while this Windows profile is still available. An off-device copy with an independently saved recovery key is still needed to protect against losing this PC. The owner chose to keep backups local for now on November 10, 2026. No off-device storage was configured or purchased.
 
 ## Run from the project folder
 
@@ -50,7 +50,7 @@ This is not an oplog or point-in-time snapshot. The script compares document/ind
 
 ## Retention and deleted accounts
 
-Seven successful versions are retained. Because backups currently run manually, this is **not a seven-day retention policy**. Copies remain until replaced or explicitly removed. Keep this distinction in the public privacy notice.
+Seven successful versions are retained. Missed or failed runs may extend retention beyond seven days. Copies remain until replaced or explicitly removed. Keep this distinction in the public privacy notice.
 
 Never restore an old backup directly over production. Deleted accounts, old password hashes, and pending email metadata can exist in a snapshot. Before any future production recovery, reconcile deletions and account-security changes since the backup, clear sessions and pending email/reset tokens, and verify indexes/data/application behavior in isolation. If the current source database is lost and deletion history cannot be established, pause promotion and investigate; the local drill is not permission to resurrect accounts. The provided CLI intentionally offers no production-promotion command.
 
@@ -67,3 +67,13 @@ On a new Windows environment, obtain the Windows ZIP from the official MongoDB d
 The restore drill uses the development-only `mongodb-memory-server` dependency and may download the pinned MongoDB binary on first use. It binds to loopback, has a generated `maplepath_restore_...` destination name, rejects a nonempty destination, and removes the test database afterward. Production's `npm ci --omit=dev` does not install browser/replica-set test tools.
 
 Sources: [MongoDB export behavior and version requirements](https://www.mongodb.com/docs/database-tools/mongodump/mongodump-behavior/), [MongoDB restore options](https://www.mongodb.com/docs/database-tools/mongorestore/), [official Database Tools downloads](https://www.mongodb.com/try/download/database-tools/releases/archive), [Windows DPAPI scope](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.dataprotectionscope).
+
+## Local schedule as of December 12, 2026
+
+Codex Scheduled on the owner's PC runs “MaplePath daily encrypted backup” at 19:30 local time.
+It reuses a successful archive less than 18 hours old, verifies the latest archive and runs
+the isolated restore test when the last successful drill is at least seven days old.
+Check Scheduled for failures and run `npm run backup:status` after missed runs.
+The PC, Windows account, local tools, Codex scheduler and Atlas access must be available.
+No copy or key is uploaded. A lost PC remains a single point of failure.
+A fresh encrypted archive passed verification and isolated content and index comparison on December 12.

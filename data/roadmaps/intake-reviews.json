@@ -1,0 +1,220 @@
+[
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "WP-BOWP"
+    ],
+    "note": "Check your permanent residence program and application stage. An Express Entry profile alone is insufficient."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "WP-EMP-EXEMPT"
+    ],
+    "note": "Check the exemption and whether your employer needs to submit an offer through the Employer Portal."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "WP-EMP-LMIA"
+    ],
+    "note": "Confirm whether your employer needs a positive labour market impact assessment before you apply."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "WP-OPEN"
+    ],
+    "note": "Open permits are limited to specific situations. Check your category and any work restrictions."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "WP-PGWP"
+    ],
+    "note": "Your program and study permit application date can affect field-of-study requirements. Check language rules too.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "SP-POSTSECONDARY"
+    ],
+    "note": "Check whether you need a provincial or territorial attestation letter and confirm your school is designated."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "EE-CEC"
+    ],
+    "note": "Check qualifying Canadian work experience and language results. Entering the pool does not guarantee an invitation."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "EE-FSWP",
+      "EE-FSTP"
+    ],
+    "note": "Since November 3, 2026, IRCC no longer requires an LMIA for an Express Entry job offer. Work permit rules are separate.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/job-offer.html"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-AAIP-AOS"
+    ],
+    "note": "Submit a Worker Expression of Interest first. Alberta selects candidates to invite.",
+    "url": "https://www.alberta.ca/how-to-apply-to-aaip-worker-streams"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-MPNP-SWM"
+    ],
+    "note": "Manitoba considers ongoing employment and settlement ties. Check which candidates were selected in recent draws.",
+    "url": "https://immigratemanitoba.com/"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-BC-SW-BASE",
+      "PNP-BC-SW-EEBC"
+    ],
+    "note": "B.C. targets invitations by provincial priorities. Check the selection criteria for the latest round.",
+    "url": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-OINP-OWP03-BASE",
+      "PNP-OINP-OWP03-EE"
+    ],
+    "note": "This guide covers the TEER 0–3 job offer route. Ontario has separate instructions for self-employed physicians."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-SINP-ISW-EE",
+      "PNP-SINP-ISW-OID"
+    ],
+    "note": "Saskatchewan listed no scheduled draws for this pool at review. Check the draw schedule before relying on an invitation.",
+    "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs/applicants-international-skilled-workers/international-skilled-worker-eoi-system"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-SINP-ISW-EO"
+    ],
+    "note": "Sector caps and intake windows can affect employer submissions. Check the current schedule with your employer.",
+    "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/immigration-faqs"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-NB-SW-EXP",
+      "PNP-NB-SW-GRAD",
+      "PNP-NB-SW-PRIORITY",
+      "PNP-NB-EE-EMP",
+      "PNP-NB-EE-INTEREST"
+    ],
+    "note": "New Brunswick restricts accommodation and food services and excludes certain occupations across sectors. Check your employer’s sector and your NOC.",
+    "url": "https://www.gnb.ca/en/topic/family-home-community/immigration/important-notices.html"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-NS-SW",
+      "PNP-NS-GRAD",
+      "PNP-NS-ENT",
+      "PNP-NS-EE"
+    ],
+    "note": "Submitting an expression of interest is free. Fees apply if Nova Scotia selects it for assessment on or after September 1, 2026.",
+    "url": "https://liveinnovascotia.com/resources/nsnp-update-application-fees-effective-september-1-2026"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-PEI-SW-IN",
+      "PNP-PEI-SW-OUT",
+      "PNP-PEI-CW",
+      "PNP-PEI-IG",
+      "PNP-PEI-IE",
+      "PNP-PEI-OID",
+      "PNP-PEI-EE"
+    ],
+    "note": "PEI prioritizes high-demand sectors. Sales and service workers may receive fewer invitations."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-PEI-WP"
+    ],
+    "note": "Business invitations are selective. Check PEI’s latest rounds before making business commitments."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-NL-EE-SW",
+      "PNP-NL-SW",
+      "PNP-NL-IG"
+    ],
+    "note": "The province temporarily shortened the submission window to 30 days. Confirm the deadline on your invitation.",
+    "url": "https://www.gov.nl.ca/immigration/faqs/nl-provincial-nominee-program-candidate-faqs/"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-NL-ENT",
+      "PNP-NL-IGE"
+    ],
+    "note": "The province listed its expression of interest system as open at review. An invitation is required to apply."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-YT-SW",
+      "PNP-YT-CIW",
+      "PNP-YT-EE"
+    ],
+    "note": "Employers submit a separate expression of interest for each Yukon intake.",
+    "url": "https://yukon.ca/en/yukon-nominee-program",
+    "windows": [
+      {
+        "opens": "2026-12-07T09:00:00-07:00",
+        "closes": "2026-12-18T16:30:00-07:00",
+        "dates": "December 7–18, 2026"
+      },
+      {
+        "opens": "2027-05-31T09:00:00-07:00",
+        "closes": "2027-06-11T16:30:00-07:00",
+        "dates": "May 31–June 11, 2027"
+      }
+    ]
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-YT-BIZ"
+    ],
+    "note": "The business program uses a separate assessment grid and business proposal process. Employer intake dates do not apply."
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-NT-SW",
+      "PNP-NT-ELSS",
+      "PNP-NT-EE"
+    ],
+    "note": "The territory added a November 18 draw for 2026. Check its latest notice for 2027 selection dates.",
+    "url": "https://www.immigratenwt.ca/newsroom/northwest-territories-nominee-programs-increased-50-allocations"
+  },
+  {
+    "checkedOn": "2026-12-12",
+    "keys": [
+      "PNP-NT-FR",
+      "PNP-NT-BIZ"
+    ],
+    "note": "The territory assesses this stream in submission order, separately from the Employer-Driven expression of interest draws.",
+    "url": "https://www.immigratenwt.ca/newsroom/northwest-territories-nominee-programs-increased-50-allocations"
+  }
+]

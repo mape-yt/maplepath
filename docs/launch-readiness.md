@@ -9,16 +9,17 @@ The application supports Brevo's HTTPS transactional API and the existing Resend
 Setup reference for the current Gmail/Brevo configuration:
 
 1. Create a free Brevo account. Complete the provider's account checks and any transactional-email activation it requests.
-2. Add `sylim.cs@gmail.com` as a sender named MaplePath. Complete verification from that inbox. Do not import contacts or start marketing campaigns.
+2. Add your chosen sender inbox as a sender named MaplePath. Complete verification from that inbox. Do not import contacts or start marketing campaigns.
 3. Generate an API key in Brevo. Enter it directly into Render's environment settings; never paste it in chat, a commit, a screenshot, or browser JavaScript.
 4. Set these Render environment variables and deploy:
 
    ```text
    ACCOUNT_EMAIL_PROVIDER=brevo
-   ACCOUNT_EMAIL_FROM=sylim.cs@gmail.com
+   ACCOUNT_EMAIL_FROM=<verified sender address>
    PUBLIC_APP_URL=https://maplepath-3b6a.onrender.com
    BREVO_API_KEY=<enter privately in Render>
-   SUPPORT_EMAIL=sylim.cs@gmail.com
+   SUPPORT_EMAIL=maplepathsupport@gmail.com
+   PUBLIC_SUPPORT_EMAIL=maplepathsupport@gmail.com
    ```
 
 5. Disable email open/click tracking in the provider where available. Keep message-content and delivery-log retention as short as practical. Record the actual provider retention policy before public launch; do not assume deleting a MaplePath account deletes provider logs.
@@ -42,7 +43,7 @@ Official references: [Brevo sender requirements](https://help.brevo.com/hc/en-us
 ## Public contact and privacy
 
 - Contact and privacy pages are linked from public footers, authentication, and the signed-in sidebar.
-- `SUPPORT_EMAIL` changes the live contact links. The static fallback appears in `public/contact.html` and `public/privacy.html`; update both when permanently retiring the temporary address so JavaScript-disabled/offline clients also see the new inbox.
+- `PUBLIC_SUPPORT_EMAIL` overrides the public contact inbox. The legacy `SUPPORT_EMAIL` affects email replies only. Verify any new sender separately in Brevo before changing `ACCOUNT_EMAIL_FROM`. The static fallback appears in `public/contact.html` and `public/privacy.html`; update both when permanently retiring the temporary address so JavaScript-disabled/offline clients also see the new inbox.
 - Contact opens the user's email application. No contact-message table or upload endpoint is added.
 - The project is identified as MaplePath. No registered business name, compliance certification, or Canada-only data residency is claimed.
 - Before public launch, the operator must settle support-message retention and verify provider/backup retention. Update the notice to match the actual decisions. [OPC retention guidance](https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/appropriate-handling-of-personal-information/gd_rd_201406/) informs this checklist; it is not a legal compliance assessment.
@@ -59,7 +60,7 @@ Support messages and provider operational logs are separate. Deletion from those
 
 ## Backups: local restore verified; local-only by owner choice
 
-The owner confirmed that managed Atlas backups are unavailable on the current setup. An encrypted local backup has now been created and restored successfully into an isolated local database, with document hashes and indexes verified. See [backups.md](backups.md) for commands, retention, key-protection limits, and the owner's decision to keep backups local for now. It runs manually; no automatic daily job has been configured. The following provider notes remain alternatives for future setup.
+The owner confirmed that managed Atlas backups are unavailable on the current setup. An encrypted local backup has now been created and restored successfully into an isolated local database, with document hashes and indexes verified. See [backups.md](backups.md) for commands, retention, key-protection limits, and the owner's decision to keep backups local for now. A daily local backup and weekly isolated restore check are scheduled through Codex on the owner’s PC. The following provider notes remain alternatives for future setup.
 
 MongoDB's current [Free Cluster Backups](https://www.mongodb.com/docs/atlas/backup/cloud-backup/free-cluster-backup/) page describes a gradually released **paid private preview**: daily snapshots, four retained, $0.10/day up to $3/month. Older overview pages still say free clusters have no managed backups. The actual Atlas UI and account availability must therefore be checked. Do not enable a paid subscription without the owner's agreement.
 
@@ -85,3 +86,11 @@ node --test tests/integration/account-deletion.test.js
 The integration test rejects non-loopback targets and database names without the `maplepath_test_` prefix, and drops only its test database after completion. It tests transaction rollback, owner isolation, username reuse, and concurrent saves/deletion. No `.env` is loaded.
 
 Trusted-data imports, enabling community collection, donations, and dashboard redesign remain separate decisions.
+
+## Beta release checks on December 12, 2026
+
+The existing Render service returned healthy with the database connected. A temporary QA account confirmed testing mode and was removed. A single reset message reached the existing verified inbox. Its link was left unused. A real reset and subsequent sign-in are exercised only with isolated local fixtures.
+
+Deploy the opt-in controls before switching Render to COMMUNITY_DATA_MODE=community. Check /api/account/availability after deployment. Only fresh accounts created in that mode may opt in. Confirm /api/support and both public contact links show the dedicated inbox. Set SUPPORT_EMAIL separately for replies. Keep the verified sender until the replacement is verified.
+
+Each registered guide now has a dated intake note. Check the listed official sources again before advertising and whenever intake rules change. These dates cover intake and program scope only. The full guide and individual evidence links retain their own review dates.

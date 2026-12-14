@@ -1485,7 +1485,7 @@ function renderRoadmapMetadata(roadmap){
     }
 
     const statusLabels = {
-        active:"Active when reviewed",
+        active:"Program listed at review",
         limited:"Limited intake when reviewed",
         paused:"Paused when reviewed",
         closed:"Closed when reviewed"
@@ -1497,10 +1497,11 @@ function renderRoadmapMetadata(roadmap){
         "study-permit":"Study permit · temporary residence",
         "work-permit":"Work permit · temporary residence"
     };
+    const review = roadmap.intakeReview;
     const status = statusLabels[roadmap.programStatus] || "Program status not recorded";
     const route = routeLabels[roadmap.federalApplicationRoute] || "Federal route not recorded";
     const checked = roadmap.lastVerifiedAt
-        ? `<span>Official guidance reviewed <time datetime="${escapeRoadmapText(roadmap.lastVerifiedAt)}">${escapeRoadmapText(roadmap.lastVerifiedAt)}</time></span>`
+        ? `<span>Full guide reviewed <time datetime="${escapeRoadmapText(roadmap.lastVerifiedAt)}">${escapeRoadmapText(roadmap.lastVerifiedAt)}</time></span>`
         : "";
     const official = renderRoadmapLink(roadmap.officialProgramPage);
 
@@ -1509,8 +1510,10 @@ function renderRoadmapMetadata(roadmap){
             <span class="program-status program-status-${escapeRoadmapText(roadmap.programStatus || "unknown")}">${escapeRoadmapText(status)}</span>
             <strong>${escapeRoadmapText(route)}</strong>
             ${checked}
+            ${review ? `<span class="intake-note"><strong>Intake checked <time datetime="${escapeRoadmapText(review.checkedOn)}">${escapeRoadmapText(review.checkedOn)}</time></strong> · ${escapeRoadmapText(review.note)}</span>` : ""}
         </div>
-        ${official ? `<div class="roadmap-metadata-link">${official}</div>` : ""}
+        ${official ? `<div class="roadmap-metadata-link">${official}
+            ${review?.url && review.url !== roadmap.officialProgramPage?.url ? renderRoadmapLink({url:review.url,label:"Official intake details"}) : ""}</div>` : ""}
     </aside>${renderRelatedPathways(roadmap)}`;
 }
 
